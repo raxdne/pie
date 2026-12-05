@@ -539,6 +539,11 @@ td > div.block {
   padding: 3px;
 }
 
+td.th1, td.th2, td.th {
+  font-weight:bold;
+  text-align:center;
+}
+
 tr:has(.th1, .td1) {
   background-color:#ffffbb;
 }
@@ -546,6 +551,11 @@ tr:has(.th1, .td1) {
 tr:has(.th2, .td2) {
   background-color:#ddffdd;
 }
+
+tr:has(.th) {
+  background-color:#eeeeee;
+}
+
 
 /* 
  */

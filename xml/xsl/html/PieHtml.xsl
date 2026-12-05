@@ -528,7 +528,7 @@
 		      </xsl:element>
 		    </xsl:if>
 		    <xsl:for-each select="th|td">
-		      <xsl:element name="{name()}">
+		      <xsl:element name="td">
 			<xsl:copy-of select="@*"/>
 			<xsl:call-template name="CLASSATRIBUTE"/>
 			<xsl:apply-templates select="*|text()"/>
@@ -545,7 +545,7 @@
 	<xsl:for-each select="tr">
 	  <xsl:element name="{name()}">
 	    <xsl:for-each select="th|td">
-	      <xsl:element name="{name()}">
+	      <xsl:element name="td">
 		<xsl:copy-of select="@*"/>
 		<xsl:call-template name="CLASSATRIBUTE"/>
 		<xsl:apply-templates select="*|text()"/>
@@ -1053,6 +1053,11 @@
       <xsl:when test="@impact">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="concat(name(),@impact)"/>
+	</xsl:attribute>
+      </xsl:when>
+      <xsl:when test="self::th">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="name()"/>
 	</xsl:attribute>
       </xsl:when>
       <xsl:when test="@name">
