@@ -34,82 +34,61 @@
     doctype-system="file:///tmp/dummy.dtd" />
 
   <xsl:template match="/">
-    <xsl:choose>
-      <xsl:when test="false()">
-        <xsl:element name="html">
-          <xsl:call-template name="HEADER"/>
-          <xsl:element name="body">
-            <xsl:if test="$flag_toc">
-              <xsl:call-template name="PIETOC">
-                <xsl:with-param name="display">
-                  <xsl:value-of select="$toc_display"/>
-                </xsl:with-param>
-              </xsl:call-template>
-            </xsl:if>
-            <xsl:apply-templates/>
-            <xsl:if test="true()">
-              <xsl:call-template name="METAFOOTER"/>
-            </xsl:if>
-            <xsl:if test="$flag_llist">
-              <xsl:call-template name="PIELINKLIST"/>
-            </xsl:if>
-          </xsl:element>
-        </xsl:element>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:element name="html">
-          <xsl:element name="body">
-            <xsl:apply-templates/>
-	  </xsl:element>
+    <xsl:element name="html">
+      <xsl:element name="body">
+        <xsl:element name="style">
+	  img {
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  max-width:100%;
+	  max-height:100%;
+	  }
 	</xsl:element>
-      </xsl:otherwise>
-    </xsl:choose>
+        <xsl:apply-templates/>
+      </xsl:element>
+    </xsl:element>
   </xsl:template>
 
   <xsl:template match="*[@valid='no']|meta|text()">
     <!-- ignore this elements -->
   </xsl:template>
 
-  <xsl:template match="*">
-    <xsl:apply-templates/>
-  </xsl:template>
-
   <xsl:template match="fig[child::*]">
     <xsl:element name="div">
       <xsl:attribute name="style">display:inline-block;margin:10px; padding:10px; vertical-align:middle;border:1px solid gray; background-color:#E0E0E0</xsl:attribute>
-      <xsl:element name="div">
-	<xsl:attribute name="style">display:inline-block; padding:4px;</xsl:attribute>
-	<xsl:for-each select="img">
-	  <xsl:variable name="str_href">
-	    <xsl:choose>
-	      <xsl:when test="$str_link_prefix='' or starts-with(@src,'/') or starts-with(@src,'?') or starts-with(@src,'http://') or starts-with(@src,'https://') or starts-with(@src,'ftp://')">
-		<xsl:value-of select="@src"/>
-	      </xsl:when>
-	      <xsl:otherwise>
-		<xsl:value-of select="concat($str_link_prefix,'/',@src)"/>
-	      </xsl:otherwise>
-	    </xsl:choose>
-	  </xsl:variable>
-	  <xsl:element name="a">
-	    <xsl:attribute name="href">
+      <xsl:for-each select="img">
+	<xsl:variable name="str_href">
+	  <xsl:choose>
+	    <xsl:when test="$str_link_prefix='' or starts-with(@src,'/') or starts-with(@src,'?') or starts-with(@src,'http://') or starts-with(@src,'https://') or starts-with(@src,'ftp://')">
+	      <xsl:value-of select="@src"/>
+	    </xsl:when>
+	    <xsl:otherwise>
+	      <xsl:value-of select="concat($str_link_prefix,'/',@src)"/>
+	    </xsl:otherwise>
+	  </xsl:choose>
+	</xsl:variable>
+	<xsl:element name="a">
+	  <xsl:attribute name="href">
+	    <xsl:value-of select="$str_href"/>
+	  </xsl:attribute>
+	  <xsl:element name="img">
+	    <xsl:copy-of select="@*"/>
+	    <xsl:attribute name="width">
+	      <xsl:value-of select="200"/>
+	    </xsl:attribute>
+	    <xsl:attribute name="src">
 	      <xsl:value-of select="$str_href"/>
 	    </xsl:attribute>
-	    <xsl:element name="img">
-	      <xsl:copy-of select="@*"/>
-	      <xsl:attribute name="width">
-		<xsl:value-of select="200"/>
-	      </xsl:attribute>
-	      <xsl:attribute name="src">
-		<xsl:value-of select="$str_href"/>
-	      </xsl:attribute>
-	    </xsl:element>
 	  </xsl:element>
-	</xsl:for-each>
-      </xsl:element>
-      <xsl:element name="div">
-      <xsl:attribute name="style">display:inline-block; width:20em; padding:4px; vertical-align:top</xsl:attribute>
-      <xsl:apply-templates select="h"/>
-      </xsl:element>
+	</xsl:element>
+      </xsl:for-each>
+      <xsl:if test="child::h">
+	<xsl:element name="div">
+	  <xsl:attribute name="style">display:inline-block; width:20em; padding:4px; vertical-align:top</xsl:attribute>
+	  <xsl:value-of select="child::h"/>
+	</xsl:element>
+      </xsl:if>
     </xsl:element>
   </xsl:template>
 

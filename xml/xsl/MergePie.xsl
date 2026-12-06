@@ -86,7 +86,7 @@
                 <xsl:copy-of select="parent::dir/file[@name=$image_comment_name]/pie/*"/>
               </xsl:when>
               <xsl:otherwise>
-                <xsl:value-of select="@name"/>
+                <xsl:value-of select="translate(substring-before(@name,'.'),'-+',' ')"/>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:element>
