@@ -377,7 +377,6 @@ objGanttChart.prototype.clean = function () {
 
     this.switchCompact(urlParams.get("c"));
     this.switchLength(urlParams.get("l"));
-    this.barbackground = '#aaffaa';
     this.height = 100;
     this.offset_draw = this.scale(4); // delta
 
@@ -385,10 +384,25 @@ objGanttChart.prototype.clean = function () {
     //g.setAttribute('transform','scale(0.5)');
     //this.svg.appendChild(g);
 
-    var s = document.createElementNS('http://www.w3.org/2000/svg','style');
-    s.setAttribute('type',"text/css");
-    s.appendChild(document.createTextNode('svg { font-family: Arial; font-size: ' + this.scale(0.5) + 'pt; border: 1px solid #cccccc}'));
-    this.svg.prepend(s);
+    var style = document.createElementNS('http://www.w3.org/2000/svg','style');
+    style.appendChild(document.createTextNode(' \
+      svg {font-family: Arial; font-size: ' + this.scale(0.5) + 'pt; border: 1px solid #cccccc;} \
+      rect {cursor: pointer;} \
+      rect.bar {fill: #aaffaa; stroke: #888888; stroke-width: 0.75;} \
+      *.hbar {fill: #aaffaa;} \
+      *.vbar {fill: #eeeeee;} \
+      *.hruler, *.vlines, *.hlines {stroke: #888888; stroke-width: 0.5;} \
+      *.today {stroke: #ff0000; stroke-width: 0.75;} \
+      *.cw {fill: #ffcccc; stroke-width: 0;} \
+      *.todo {fill: #f0f2f4; stroke: #888888; stroke-width: 0.75;} \
+      *.test {fill: #f0f2f4; stroke: #888888; stroke-width: 0.75;} \
+      *.h1 *.section1 {fill: #fde4d0; stroke: #888888; stroke-width: 0.75;} \
+      *.h2, *.section2 {fill: #ceebfc; stroke: #888888; stroke-width: 0.75;} \
+      *.target {fill: #aaaaff; stroke: #0000ff; stroke-width: 0.75;} \
+      *.sel {fill: #ff0000;} \
+    '));
+
+    this.svg.prepend(style);
 
     return this;
 }
@@ -859,8 +873,7 @@ objGanttChart.prototype.preDraw = function() {
     l.setAttribute('y1',0);
     l.setAttribute('x2',x_i);
     l.setAttribute('y2',this.height);
-    l.setAttribute('stroke','rgb(255,0,0)');
-    l.setAttribute('stroke-width','.75');
+    l.setAttribute('class', 'today');
     this.svg.appendChild(l);
     
     return this;
@@ -896,7 +909,7 @@ objGanttChart.prototype.preDraw = function() {
 //
 // 
 //
-function downloadSvg(event) {
+objGanttChart.prototype.downloadSvg = function(event) {
 
   const serializer = new XMLSerializer();
   const source = serializer.serializeToString(document.querySelector('#gantt_diagram'));
@@ -907,8 +920,6 @@ function downloadSvg(event) {
   link.href = url;
   link.download = 'gantt_diagram.svg';
   link.click();
-
-  URL.revokeObjectURL(url);
 }
 
 
@@ -1187,7 +1198,6 @@ objGanttChart.prototype.getSvg = function(li) {
 	a = document.createElementNS('http://www.w3.org/2000/svg','a');
 	a.setAttribute('href', li.url);
 	a.setAttribute('target', 'blank');
-	//a.setAttribute('fill','#0000ff');
 	
 	g.appendChild(a);
 	g = a;
@@ -1321,8 +1331,6 @@ objGanttChart.prototype.getSvgHruler = function(y) {
     l.setAttribute('y1',y);
     l.setAttribute('x2',this.scale(this.date2grid(this.getEnd())));
     l.setAttribute('y2',y);
-    l.setAttribute('stroke','rgb(128,128,128)');
-    l.setAttribute('stroke-width','.5');
     
     g.appendChild(l);
     return g;
@@ -1332,7 +1340,6 @@ objGanttChart.prototype.getSvgHruler = function(y) {
 objGanttChart.prototype.getSvgPolygon = function(x,y) {
 
     var g = document.createElementNS('http://www.w3.org/2000/svg','g');
-    //g.setAttribute('class','polygon');
 
     f = document.createElementNS('http://www.w3.org/2000/svg','polygon');
     var half = this.scale(1/2);
@@ -1342,7 +1349,6 @@ objGanttChart.prototype.getSvgPolygon = function(x,y) {
 		   + ' ' + (x + half)               + ',' + (y)
 		   + ' ' + (x) + ',' + (y + half)
 		   + ' ' + (x - half)               + ',' + (y));
-    //f.setAttribute('fill','#aaaaff');
     
     g.appendChild(f);
     return g;
@@ -1400,6 +1406,7 @@ objGanttChart.prototype.appendVLines = function () {
 
     var g = document.createElementNS('http://www.w3.org/2000/svg','g');
     g.setAttribute('name', 'vlines');
+    g.setAttribute('class','hruler');
     var d_0 = new Date(this.getBegin());
     // TODO: align to begin of same week
     //g.setAttribute('transform','translate(' + -this.scale(1/4) + ',' + (0) + ')');
@@ -1419,7 +1426,6 @@ objGanttChart.prototype.appendVLines = function () {
 	l.setAttribute('y1',0);
 	l.setAttribute('x2',x_i);
 	l.setAttribute('y2',this.height);
-	l.setAttribute('stroke','rgb(128,128,128)');
 	if (j % 4 == 0) {
 	    l.setAttribute('stroke-width','.75');
 	} else {
@@ -1471,8 +1477,6 @@ objGanttChart.prototype.appendHLines = function () {
 	l.setAttribute('y1',this.scale(i));
 	l.setAttribute('x2',this.scale(this.date2grid(this.getEnd())));
 	l.setAttribute('y2',this.scale(i));
-	l.setAttribute('stroke','rgb(128,128,128)');
-	l.setAttribute('stroke-width','.5');
 	g.append(l);
     }    
     this.svg.prepend(g);
