@@ -164,7 +164,11 @@
 	    <xsl:value-of select="attribute::Target"/>
 	  </xsl:for-each>
 	</xsl:variable>
-	<xsl:value-of select="concat('[',$str_url_display,'](',$str_url_target,')')"/>
+	<xsl:value-of select="concat('[',$str_url_display,'](',$str_url_target)"/>
+	<xsl:if test="@w:anchor">
+	  <xsl:value-of select="concat('#',@w:anchor)"/>
+	</xsl:if>
+	<xsl:value-of select="concat('',')')"/>
       </xsl:when>
       <xsl:otherwise>
 	<xsl:value-of select="$str_url_display"/>

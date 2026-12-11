@@ -131,7 +131,7 @@ a.highlight {
   /* text-decoration:underline; */
 }
 
-img {
+img.dir, img.file {
  margin: 0;
  border:none
 }

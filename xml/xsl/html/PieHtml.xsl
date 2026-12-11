@@ -331,6 +331,7 @@
       <xsl:when test="child::base64"> <!-- embedd base64 encoding in img -->
 	<xsl:element name="{$name_element}">
 	  <xsl:element name="img">
+	    <xsl:attribute name="class">par</xsl:attribute>
 	    <xsl:attribute name="src">
 	      <xsl:for-each select="child::base64">
 		<xsl:value-of select="concat('data:',attribute::type,';base64,')"/>
@@ -404,6 +405,7 @@
     <xsl:choose>
       <xsl:when test="child::base64"> <!-- embedd base64 encoding in img -->
 	  <xsl:element name="img">
+	    <xsl:attribute name="class">par</xsl:attribute>
 	    <xsl:attribute name="src">
 	      <xsl:for-each select="child::base64">
 		<xsl:value-of select="concat('data:',attribute::type,';base64,')"/>

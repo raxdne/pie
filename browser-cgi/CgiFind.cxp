@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cxp:make xmlns:cxp="http://www.tenbusch.info/cxproc">
+  <cxp:subst string="%CGIDEPTH%" cgi="depth" default="10"/>
+  <cxp:subst string="%PREFIX%" env="DOCUMENT_ROOT"/>
+  <cxp:subst string="%CGIPATH%" cgi="path" default="." search="yes"/>
+  <cxp:plain name="-">
+    <cxp:xml>
+      <cxp:dir>
+	<cxp:file name="%CGIPATH%" verbosity="1"/>
+      </cxp:dir>
+    </cxp:xml>
+    <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+      <xsl:output method="text" encoding="UTF-8"/>
+      <xsl:template match="/">
+	<xsl:for-each select="descendant::file[not(ancestor::archive)]">
+          <xsl:value-of select="translate(concat('%PREFIX%','/',@prefix,'/',@name,'&#10;'),'/','\')"/>
+	</xsl:for-each>
+      </xsl:template>
+    </xsl:stylesheet>
+  </cxp:plain>
+</cxp:make>

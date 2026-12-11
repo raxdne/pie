@@ -539,6 +539,7 @@
                     <xsl:choose>
                       <xsl:when test="cxp:make/cxp:description/@icon">
                         <xsl:element name="img">
+                          <xsl:attribute name="class">dir</xsl:attribute>
                           <xsl:attribute name="src">
                             <xsl:value-of select="cxp:make/cxp:description/@icon"/>
                           </xsl:attribute>
