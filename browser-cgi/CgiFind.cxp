@@ -2,18 +2,33 @@
 <cxp:make xmlns:cxp="http://www.tenbusch.info/cxproc">
   <cxp:subst string="%CGIDEPTH%" cgi="depth" default="10"/>
   <cxp:subst string="%PREFIX%" env="DOCUMENT_ROOT"/>
-  <cxp:subst string="%CGIPATH%" cgi="path" default="." search="yes"/>
+  <cxp:subst string="%CGIPATH%" cgi="pattern" default="." search="yes"/>
   <cxp:plain name="-">
     <cxp:xml>
-      <cxp:dir>
-	<cxp:file name="%CGIPATH%" verbosity="1"/>
-      </cxp:dir>
+      <cxp:dir name="%PREFIX%" depth="%CGIDEPTH%" verbosity="1"/>
     </cxp:xml>
-    <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+    <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0" valid="yes">
       <xsl:output method="text" encoding="UTF-8"/>
       <xsl:template match="/">
-	<xsl:for-each select="descendant::file[not(ancestor::archive)]">
-          <xsl:value-of select="translate(concat('%PREFIX%','/',@prefix,'/',@name,'&#10;'),'/','\')"/>
+	<xsl:for-each select="descendant::*[@name]">
+	  <!--  -->
+	  <xsl:variable name="str_sep" select="'/'"/>
+	  <!--  -->
+	  <xsl:variable name="str_pattern" select="'%CGIPATH%'"/>
+	  <!--  -->
+	  <xsl:variable name="str_path">
+            <xsl:value-of select="concat('%PREFIX%','/')"/>
+	    <xsl:for-each select="ancestor::dir">
+              <xsl:value-of select="concat(@name,'/')"/>
+	    </xsl:for-each>
+            <xsl:value-of select="@name"/>
+	  </xsl:variable>
+	  <!--  -->
+	  <xsl:variable name="str_path_norm" select="translate($str_path,'/',$str_sep)"/>
+	  <!--  -->
+	  <xsl:if test="contains($str_path,$str_pattern)">
+            <xsl:value-of select="concat($str_path_norm,'&#10;')"/>
+	  </xsl:if>
 	</xsl:for-each>
       </xsl:template>
     </xsl:stylesheet>
